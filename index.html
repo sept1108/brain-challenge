@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>脑力闯关王 - 知识答题游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 开始界面 -->
+        <div id="start-screen" class="screen active">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>脑力闯关王</h1>
+                <p class="subtitle">挑战你的知识极限</p>
+            </div>
+            <div class="menu">
+                <button id="start-game" class="btn-primary">
+                    <i class="fas fa-play"></i> 开始游戏
+                </button>
+                <button id="select-level" class="btn-secondary">
+                    <i class="fas fa-layer-group"></i> 选择关卡
+                </button>
+                <button id="how-to-play" class="btn-secondary">
+                    <i class="fas fa-question-circle"></i> 游戏说明
+                </button>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">最高分</span>
+                    <span id="high-score" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">总闯关</span>
+                    <span id="total-games" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">已解锁</span>
+                    <span id="unlocked-levels" class="stat-value">1/10</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关卡选择界面 -->
+        <div id="level-screen" class="screen">
+            <h2><i class="fas fa-arrow-left back-btn" id="back-to-menu"></i> 选择关卡</h2>
+            <div id="level-grid" class="level-grid">
+                <!-- 关卡按钮由JS动态生成 -->
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="level-display">
+                        <i class="fas fa-flag"></i> 关卡: <span id="current-level">1</span>
+                    </div>
+                    <div class="score-display">
+                        <i class="fas fa-star"></i> 分数: <span id="current-score">0</span>
+                    </div>
+                    <div class="combo-display">
+                        <i class="fas fa-fire"></i> 连击: <span id="combo-count">0</span>
+                    </div>
+                </div>
+                <div class="life-container">
+                    <span class="life-label">生命值:</span>
+                    <div id="lives" class="lives">
+                        <!-- 心形图标由JS动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">
+                    第 <span id="question-index">1</span> / <span id="total-questions">5</span> 题
+                </div>
+                <div id="question-text" class="question-text">
+                    <!-- 题目由JS动态插入 -->
+                </div>
+            </div>
+
+            <div id="options-container" class="options-container">
+                <!-- 选项按钮由JS动态生成 -->
+            </div>
+
+            <div class="game-controls">
+                <button id="hint-btn" class="btn-hint">
+                    <i class="fas fa-lightbulb"></i> 提示 (<span id="hint-count">1</span>)
+                </button>
+                <button id="next-btn" class="btn-next" disabled>
+                    下一题 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div id="result-message" class="result-message"></div>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="game-over-screen" class="screen">
+            <div class="result-card">
+                <h2><i class="fas fa-trophy"></i> 关卡完成</h2>
+                <div id="unlock-message" class="unlock-message" style="display: none;">
+                    <i class="fas fa-lock-open"></i>
+                    <div>
+                        <h4>解锁新关卡！</h4>
+                        <p id="unlock-level-info">已解锁第2关：科学常识</p>
+                    </div>
+                </div>
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <span class="result-label">最终得分</span>
+                        <span id="final-score" class="result-value">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">正确率</span>
+                        <span id="accuracy-rate" class="result-value">0%</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">连击最高</span>
+                        <span id="max-combo" class="result-value">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">闯关结果</span>
+                        <span id="level-result" class="result-value">失败</span>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button id="retry-btn" class="btn-primary">
+                        <i class="fas fa-redo"></i> 重新挑战
+                    </button>
+                    <button id="next-level-btn" class="btn-primary" style="display: none;">
+                        <i class="fas fa-forward"></i> 下一关卡
+                    </button>
+                    <button id="back-home-btn" class="btn-secondary">
+                        <i class="fas fa-home"></i> 返回首页
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏说明界面 -->
+        <div id="help-screen" class="screen">
+            <h2><i class="fas fa-arrow-left back-btn" id="back-to-menu2"></i> 游戏说明</h2>
+            <div class="help-content">
+                <div class="help-item">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>游戏目标</h3>
+                    <p>回答每个关卡的问题，获得高分并解锁更多关卡。共有10个不同主题的关卡。</p>
+                </div>
+                <div class="help-item">
+                    <i class="fas fa-heart"></i>
+                    <h3>生命值系统</h3>
+                    <p>开始时有3颗心，答错一题扣除一颗心，心数为0时游戏结束。</p>
+                </div>
+                <div class="help-item">
+                    <i class="fas fa-fire"></i>
+                    <h3>连击系统</h3>
+                    <p>连续答对题目会有连击加成，连击越高分数越多，答错中断连击。</p>
+                </div>
+                <div class="help-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>提示功能</h3>
+                    <p>每局游戏可以使用一次提示，随机排除一个错误选项。</p>
+                </div>
+                <div class="help-item">
+                    <i class="fas fa-lock-open"></i>
+                    <h3>关卡解锁</h3>
+                    <p>成功通关当前关卡即可解锁下一关，挑战更高级别的题目。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
